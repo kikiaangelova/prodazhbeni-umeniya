@@ -157,7 +157,7 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.mi
 
 const PARTS=[
   {name:"Първи срок",color:"var(--p1)",soft:"var(--p1s)",hex:"#0e8a7e"},
-  {name:"Втори срок",color:"var(--p3)",soft:"var(--p3s)",hex:"#e2583e"},
+  {name:"",color:"var(--p3)",soft:"var(--p3s)",hex:"#e2583e"},
   {name:"Ресурси",color:"#c97a00",soft:"var(--goldS)",hex:"#c97a00"}
 ];
 const MODS=[
@@ -191,7 +191,7 @@ function setAccent(p){
 function renderSide(cur){
   let h=`<a class="brand" href="#/">Продажбени умения</a><div class="author">Кирилка Ангелова</div>`;
   PARTS.forEach((p,pi)=>{ if(pi>1)return;
-    h+=`<h4 style="color:${p.hex}">${p.name}</h4>`;
+    if(p.name)h+=`<h4 style="color:${p.hex}">${p.name}</h4>`;
     MODS.forEach(([s,t,mp],i)=>{ if(mp!==pi)return;
       h+=`<a class="m ${cur===i?"on":""}" href="#/${i+1}/urok"><b>${pad(i)}</b><span>${t}</span></a>`;});
   });
@@ -250,7 +250,7 @@ async function renderModule(i,kind){
   const html=marked.parse(md,{gfm:true});
   main.innerHTML=`
   <header class="hero"><div class="wrap">
-    <div class="part">${sh?"Ресурси · "+RES[i][4]:PARTS[p].name+" · Модул "+pad(i)}</div>
+    <div class="part">${sh?"Ресурси · "+RES[i][4]:(PARTS[p].name?PARTS[p].name+" · ":"")+"Модул "+pad(i)}</div>
     <div class="num">${sh?"★":pad(i)}</div>
     <h1>${title}</h1>
     <div class="tabs">
@@ -363,7 +363,7 @@ function renderCover(){
   PARTS.forEach((p,pi)=>{ if(pi>1)return;
     let cards=""; MODS.forEach(([s,t,mp],i)=>{ if(mp!==pi)return;
       cards+=`<a class="card" style="border-top-color:${p.hex}" href="#/${i+1}/urok"><b>МОДУЛ ${pad(i)}</b><div>${t}</div></a>`;});
-    parts+=`<div class="partcard"><h2><i style="background:${p.hex}">${["I","II"][pi]}</i>${p.name}</h2><div class="cards">${cards}</div></div>`;
+    parts+=`<div class="partcard">${p.name?`<h2><i style="background:${p.hex}">${["I","II"][pi]}</i>${p.name}</h2>`:""}<div class="cards">${cards}</div></div>`;
   });
   main.innerHTML=`
   <header class="cover"><div class="dots"><span style="width:420px;height:420px;right:-120px;top:-140px;background:#0e8a7e;opacity:.35"></span><span style="width:260px;height:260px;right:200px;bottom:-130px;background:#e2583e;opacity:.35"></span><span style="width:120px;height:120px;right:80px;bottom:60px;background:#f2a531;opacity:.5"></span></div>
